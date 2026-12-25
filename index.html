@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#071426">
+  <meta name="description" content="JARVIS personal AI workspace">
+  <title>JARVIS — Personal AI Workspace</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="core">J</div><div><b>J.A.R.V.I.S.</b><small>PERSONAL INTELLIGENCE</small></div></div>
+      <div class="side-label">WORKSPACE</div>
+      <button class="nav active" data-view="assistant">◈ <span>Assistant</span></button>
+      <button class="nav" data-view="research">⌕ <span>Research</span></button>
+      <button class="nav" data-view="tasks">▤ <span>Tasks</span></button>
+      <button class="nav" data-view="memory">◉ <span>Memory</span></button>
+      <div class="side-label">CONNECTED SERVICES</div>
+      <div class="service"><span class="dot"></span> Browser search <em>Ready</em></div>
+      <div class="service"><span class="dot muted"></span> Gmail <em>Not linked</em></div>
+      <div class="service"><span class="dot muted"></span> WhatsApp <em>Not linked</em></div>
+      <div class="side-bottom">
+        <div class="privacy">🔒 Your notes and tasks stay in this browser on this device.</div>
+        <button class="nav" data-view="settings">⚙ <span>Settings & status</span></button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><div class="eyebrow">PERSONAL AI SYSTEM / CHROMEOS EDITION</div><h1 id="pageTitle">Good day. How can I help?</h1></div>
+        <div class="status"><span class="pulse"></span> LOCAL SYSTEM ONLINE</div>
+      </header>
+
+      <section class="view active" id="assistantView">
+        <div class="hero">
+          <div class="orb-wrap"><div class="orb"><div class="orb-inner">J</div></div><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div></div>
+          <div><div class="eyebrow cyan">JARVIS CORE</div><h2>At your service.</h2><p>Ask a question, start research, or tell me what you need to organize.</p></div>
+        </div>
+        <div class="chat-panel">
+          <div class="chat-head"><b>Conversation</b><span id="chatState">Ready for input</span></div>
+          <div id="messages" class="messages" aria-live="polite">
+            <div class="message jarvis"><div class="avatar">J</div><div><b>JARVIS</b><p>System initialized. I can help organize tasks, save notes, speak responses, and open research searches. Cloud AI, Gmail and WhatsApp are not connected yet.</p></div></div>
+          </div>
+          <div class="composer">
+            <button id="micBtn" class="icon-btn" title="Voice input" aria-label="Voice input">🎙</button>
+            <input id="command" type="text" placeholder="Give JARVIS a command…" autocomplete="off">
+            <button id="sendBtn" class="send">SEND ↗</button>
+          </div>
+          <div class="hint">Try: “Research black holes”, “Remember I’m learning Python”, or “Add task: finish science notes”.</div>
+        </div>
+        <div class="quick-grid">
+          <button class="quick" data-prompt="Research how artificial intelligence works"><span>⌕</span><b>Research a topic</b><small>Open focused web searches</small></button>
+          <button class="quick" data-prompt="Show my tasks"><span>▤</span><b>Manage tasks</b><small>Review your task list</small></button>
+          <button class="quick" data-prompt="Remember that I prefer concise explanations"><span>◉</span><b>Save a memory</b><small>Keep a note in this browser</small></button>
+        </div>
+      </section>
+
+      <section class="view" id="researchView">
+        <div class="section-card"><div class="eyebrow cyan">RESEARCH ENGINE</div><h2>Explore a subject</h2><p>Launch searches across multiple sources. Review sources yourself; JARVIS does not claim to have read pages it has not opened.</p>
+          <form id="researchForm" class="research-form"><input id="researchQuery" placeholder="e.g. renewable energy storage" required><button class="send">SEARCH SOURCES ↗</button></form>
+          <div class="source-grid">
+            <a class="source" data-engine="google" target="_blank" rel="noopener">Google <small>General web</small></a>
+            <a class="source" data-engine="bing" target="_blank" rel="noopener">Bing <small>Web search</small></a>
+            <a class="source" data-engine="arxiv" target="_blank" rel="noopener">arXiv <small>Research papers</small></a>
+            <a class="source" data-engine="scholar" target="_blank" rel="noopener">Google Scholar <small>Academic discovery</small></a>
+            <a class="source" data-engine="youtube" target="_blank" rel="noopener">YouTube <small>Videos and lectures</small></a>
+            <a class="source" data-engine="github" target="_blank" rel="noopener">GitHub <small>Code and projects</small></a>
+            <a class="source" data-engine="wiki" target="_blank" rel="noopener">Wikipedia <small>Background reading</small></a>
+            <a class="source" data-engine="news" target="_blank" rel="noopener">Google News <small>Current reporting</small></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="tasksView">
+        <div class="section-card"><div class="eyebrow cyan">MISSION CONTROL</div><h2>Your tasks</h2><p>Tasks are saved locally in this browser.</p>
+          <form id="taskForm" class="research-form"><input id="taskInput" placeholder="Add a task…" required><button class="send">ADD TASK +</button></form>
+          <div id="taskList" class="task-list"></div>
+        </div>
+      </section>
+
+      <section class="view" id="memoryView">
+        <div class="section-card"><div class="eyebrow cyan">PERSONAL MEMORY</div><h2>Browser memory</h2><p>Save useful preferences or project notes. This is local storage, not a cloud-synced memory service.</p>
+          <form id="memoryForm" class="research-form"><input id="memoryInput" placeholder="What should JARVIS remember?" required><button class="send">SAVE MEMORY +</button></form>
+          <div id="memoryList" class="memory-list"></div>
+        </div>
+      </section>
+
+      <section class="view" id="settingsView">
+        <div class="section-card"><div class="eyebrow cyan">SYSTEM CONFIGURATION</div><h2>System status</h2>
+          <div class="status-row"><span>Chrome browser interface</span><b class="ok">Available</b></div>
+          <div class="status-row"><span>Voice input</span><b id="voiceStatus">Checking…</b></div>
+          <div class="status-row"><span>Voice output</span><b class="ok">Browser speech available if supported</b></div>
+          <div class="status-row"><span>Local tasks and memory</span><b class="ok">Available</b></div>
+          <div class="status-row"><span>Cloud AI model</span><b class="warn">Not connected</b></div>
+          <div class="status-row"><span>Gmail / WhatsApp</span><b class="warn">Not connected</b></div>
+          <div class="notice"><b>Why are some services not connected?</b><p>Secure AI and account integrations need a trusted server or official authorization flow. Putting secret API keys in a browser-only app would expose them. We'll add these safely in a later stage.</p></div>
+          <button id="installBtn" class="send install" hidden>INSTALL JARVIS APP</button>
+        </div>
+      </section>
+      <footer>JARVIS CHROMEOS EDITION <span>Prototype 0.1 · Built for browser-based operation</span></footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

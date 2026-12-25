@@ -1,0 +1,17 @@
+{
+  "name": "JARVIS Personal AI Workspace",
+  "short_name": "JARVIS",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#06101e",
+  "theme_color": "#071426",
+  "description": "A browser-based personal assistant workspace.",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
