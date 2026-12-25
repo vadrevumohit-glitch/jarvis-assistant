@@ -41,11 +41,3 @@ You may also test `index.html` locally, but service-worker installation and micr
 
 ## Privacy
 Tasks and memory are stored in this browser's localStorage. Anyone using the same browser profile may be able to access them. Do not store passwords, financial details, or sensitive personal information.
-
-
-## Local AI update (v0.2)
-- Open the Assistant page and select **LOAD LOCAL AI BRAIN**.
-- The app loads Transformers.js and the SmolLM2 360M Instruct model from their public hosting services. The first model download is several hundred MB and needs a stable internet connection.
-- After downloading, the browser may cache model files for later sessions. This is local inference; prompts are processed in the browser, not sent to an AI chat API.
-- The model is small and experimental: it can be inaccurate, slow, or fail on devices with limited memory. Verify important answers.
-- WebGPU is required for this build. Gmail and WhatsApp are still not connected.
