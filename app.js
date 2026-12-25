@@ -13,6 +13,9 @@ const engines = {
   news:q=>`https://news.google.com/search?q=${encodeURIComponent(q)}`
 };
 let lastResearch = "";
+let localGenerator = null;
+let aiLoading = false;
+const aiHistory = [];
 function addMessage(who, text) {
   const row=document.createElement("div"); row.className=`message ${who}`;
   const avatar=document.createElement("div"); avatar.className="avatar"; avatar.textContent=who==="jarvis"?"J":"Y";
@@ -28,6 +31,62 @@ function addMemory(text){memories.unshift({id:Date.now(),text});saveMemories();}
 function renderTasks(){const root=$("taskList");root.replaceChildren();if(!tasks.length){root.textContent="No tasks yet.";return;}tasks.forEach(t=>{const row=document.createElement("div");row.className="task"+(t.done?" done":"");const check=document.createElement("input");check.type="checkbox";check.checked=t.done;check.addEventListener("change",()=>{t.done=check.checked;saveTasks();});const label=document.createElement("span");label.textContent=t.text;const del=document.createElement("button");del.textContent="Remove";del.addEventListener("click",()=>{tasks=tasks.filter(x=>x.id!==t.id);saveTasks();});row.append(check,label,del);root.append(row);});}
 function renderMemories(){const root=$("memoryList");root.replaceChildren();if(!memories.length){root.textContent="No saved memories yet.";return;}memories.forEach(m=>{const row=document.createElement("div");row.className="memory";const label=document.createElement("span");label.textContent=m.text;const del=document.createElement("button");del.textContent="Delete";del.addEventListener("click",()=>{memories=memories.filter(x=>x.id!==m.id);saveMemories();});row.append(label,del);root.append(row);});}
 function launchResearch(q){lastResearch=q;$("researchQuery").value=q;Object.entries(engines).forEach(([key,fn])=>{const a=document.querySelector(`[data-engine="${key}"]`);a.href=fn(q);});showView("research");Object.entries(engines).forEach(([key,fn])=>{const a=document.querySelector(`[data-engine="${key}"]`);a.href=fn(q);});}
+async function loadLocalAI(){
+  if(localGenerator || aiLoading) return;
+  aiLoading = true;
+  const button = $("loadAiBtn");
+  button.disabled = true;
+  $("aiStatus").textContent = "Loading AI library…";
+  $("localAiStatus").textContent = "Loading…";
+  try {
+    const { pipeline, env } = await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1");
+    env.allowLocalModels = false;
+    env.useBrowserCache = true;
+    $("aiStatus").textContent = "Downloading model files (first use only)…";
+    localGenerator = await pipeline("text-generation", "HuggingFaceTB/SmolLM2-360M-Instruct", {
+      device: "webgpu",
+      dtype: "q4"
+    });
+    $("aiStatus").textContent = "Local AI ready · runs on this Chromebook";
+    $("localAiStatus").textContent = "Ready (WebGPU)";
+    $("localAiStatus").className = "ok";
+    reply("Local AI is ready. Ask me a question. The first model download is complete and should be cached by your browser.");
+  } catch (error) {
+    console.error(error);
+    localGenerator = null;
+    $("aiStatus").textContent = "Could not load. Check internet, then retry.";
+    $("localAiStatus").textContent = "Load failed";
+    $("localAiStatus").className = "warn";
+    reply("I couldn't load the local model. Check your connection and reload the page. If the error mentions WebGPU or memory, send me the exact error text and we'll adjust the setup.");
+  } finally {
+    aiLoading = false;
+    button.disabled = false;
+    button.textContent = localGenerator ? "LOCAL AI LOADED" : "RETRY LOADING AI";
+  }
+}
+async function askLocalAI(question, voice=false){
+  if(!localGenerator){
+    reply("My local AI brain isn't loaded yet. Select ‘LOAD LOCAL AI BRAIN’ first.", voice);
+    return;
+  }
+  $("chatState").textContent = "Thinking locally…";
+  try {
+    const recent = aiHistory.slice(-6).map(m => `${m.role === "user" ? "User" : "JARVIS"}: ${m.content}`).join("\n");
+    const prompt = `You are JARVIS, a helpful, careful assistant. Answer clearly and concisely. If unsure, say so.\n${recent}\nUser: ${question}\nJARVIS:`;
+    const result = await localGenerator(prompt, { max_new_tokens: 120, temperature: 0.7, do_sample: true, return_full_text: false });
+    let answer = result?.[0]?.generated_text ?? "I couldn't create a response. Please try again.";
+    if (Array.isArray(answer)) answer = answer.map(x => x.content || "").join("");
+    answer = String(answer).trim().replace(/^JARVIS:\s*/i, "");
+    aiHistory.push({role:"user",content:question},{role:"assistant",content:answer});
+    if(aiHistory.length > 12) aiHistory.splice(0, aiHistory.length - 12);
+    reply(answer || "I couldn't create a response. Please try again.", voice);
+  } catch(error) {
+    console.error(error);
+    reply("The local model ran into a problem. Try a shorter question or reload JARVIS.", voice);
+  } finally {
+    $("chatState").textContent = "Ready for input";
+  }
+}
 function handleCommand(raw,voice=false){
   const text=raw.trim();if(!text)return;addMessage("user",text);$("command").value="";$("chatState").textContent="Processing";
   const lower=text.toLowerCase();let answer="";
@@ -48,13 +107,15 @@ function handleCommand(raw,voice=false){
   } else if(lower.includes("hello")||lower.includes("good morning")||lower.includes("hi jarvis")){
     answer="Hello. JARVIS browser systems are online. What would you like to work on?";
   } else {
-    answer="I can help with browser-based tasks, but the cloud AI brain has not been connected yet. For now, try “research [topic]”, “remember [note]”, “add task: [task]”, or “show my tasks”.";
+    if(localGenerator){ askLocalAI(text, voice); return; }
+    answer="My local AI brain is not loaded yet. Select ‘LOAD LOCAL AI BRAIN’ below the chat. I can also manage tasks, save notes, and open research searches.";
   }
   reply(answer,voice);$("chatState").textContent="Ready for input";
 }
 function showView(name){document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));$(name+"View").classList.add("active");document.querySelectorAll(".nav[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===name));const titles={assistant:"Good day. How can I help?",research:"Research workspace",tasks:"Mission control",memory:"Personal memory",settings:"System configuration"};$("pageTitle").textContent=titles[name];}
 document.querySelectorAll(".nav[data-view]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
 $("sendBtn").addEventListener("click",()=>handleCommand($("command").value));
+$("loadAiBtn").addEventListener("click",loadLocalAI);
 $("command").addEventListener("keydown",e=>{if(e.key==="Enter")handleCommand($("command").value);});
 document.querySelectorAll(".quick").forEach(b=>b.addEventListener("click",()=>handleCommand(b.dataset.prompt)));
 $("researchForm").addEventListener("submit",e=>{e.preventDefault();launchResearch($("researchQuery").value);});

@@ -43,7 +43,7 @@
         <div class="chat-panel">
           <div class="chat-head"><b>Conversation</b><span id="chatState">Ready for input</span></div>
           <div id="messages" class="messages" aria-live="polite">
-            <div class="message jarvis"><div class="avatar">J</div><div><b>JARVIS</b><p>System initialized. I can help organize tasks, save notes, speak responses, and open research searches. Cloud AI, Gmail and WhatsApp are not connected yet.</p></div></div>
+            <div class="message jarvis"><div class="avatar">J</div><div><b>JARVIS</b><p>System initialized. I can help organize tasks, save notes, speak responses, and open research searches. Local AI can be loaded from the button below. Gmail and WhatsApp are not connected yet.</p></div></div>
           </div>
           <div class="composer">
             <button id="micBtn" class="icon-btn" title="Voice input" aria-label="Voice input">🎙</button>
@@ -51,6 +51,7 @@
             <button id="sendBtn" class="send">SEND ↗</button>
           </div>
           <div class="hint">Try: “Research black holes”, “Remember I’m learning Python”, or “Add task: finish science notes”.</div>
+          <div class="ai-controls"><button id="loadAiBtn" class="send" type="button">LOAD LOCAL AI BRAIN</button><span id="aiStatus" role="status">AI model not loaded</span></div>
         </div>
         <div class="quick-grid">
           <button class="quick" data-prompt="Research how artificial intelligence works"><span>⌕</span><b>Research a topic</b><small>Open focused web searches</small></button>
@@ -95,6 +96,8 @@
           <div class="status-row"><span>Voice input</span><b id="voiceStatus">Checking…</b></div>
           <div class="status-row"><span>Voice output</span><b class="ok">Browser speech available if supported</b></div>
           <div class="status-row"><span>Local tasks and memory</span><b class="ok">Available</b></div>
+          <div class="status-row"><span>Local browser AI</span><b id="localAiStatus" class="warn">Not loaded</b></div>
+          <div class="status-row"><span>Model</span><b>SmolLM2 360M Instruct (download on first use)</b></div>
           <div class="status-row"><span>Cloud AI model</span><b class="warn">Not connected</b></div>
           <div class="status-row"><span>Gmail / WhatsApp</span><b class="warn">Not connected</b></div>
           <div class="notice"><b>Why are some services not connected?</b><p>Secure AI and account integrations need a trusted server or official authorization flow. Putting secret API keys in a browser-only app would expose them. We'll add these safely in a later stage.</p></div>
