@@ -51,7 +51,10 @@
             <button id="sendBtn" class="send">SEND ↗</button>
           </div>
           <div class="hint">Try: “Research black holes”, “Remember I’m learning Python”, or “Add task: finish science notes”.</div>
-          <div class="ai-controls"><button id="loadAiBtn" class="send" type="button">LOAD LOCAL AI BRAIN</button><span id="aiStatus" role="status">AI model not loaded</span><span id="localAiStatus" class="ai-state">Not loaded</span></div>
+          <div class="ai-controls safe-ai">
+            <button id="openCloudAiBtn" class="send" type="button">OPEN CHATGPT ↗</button>
+            <span id="aiStatus" role="status">Cloud AI opens in a separate tab. No model runs on this Chromebook.</span>
+          </div>
         </div>
         <div class="quick-grid">
           <button class="quick" data-prompt="Research how artificial intelligence works"><span>⌕</span><b>Research a topic</b><small>Open focused web searches</small></button>
@@ -96,11 +99,11 @@
           <div class="status-row"><span>Voice input</span><b id="voiceStatus">Checking…</b></div>
           <div class="status-row"><span>Voice output</span><b class="ok">Browser speech available if supported</b></div>
           <div class="status-row"><span>Local tasks and memory</span><b class="ok">Available</b></div>
-          <div class="status-row"><span>Local browser AI</span><b id="localAiStatus" class="warn">Not loaded</b></div>
-          <div class="status-row"><span>Model</span><b>SmolLM2 360M Instruct (download on first use)</b></div>
-          <div class="status-row"><span>Cloud AI model</span><b class="warn">Not connected</b></div>
+          <div class="status-row"><span>Local AI model</span><b class="ok">Disabled for device safety</b></div>
+          <div class="status-row"><span>Cloud AI</span><b class="ok">Opens ChatGPT in a separate tab</b></div>
+          <div class="status-row"><span>Background model downloads</span><b class="ok">None</b></div>
           <div class="status-row"><span>Gmail / WhatsApp</span><b class="warn">Not connected</b></div>
-          <div class="notice"><b>Why are some services not connected?</b><p>Secure AI and account integrations need a trusted server or official authorization flow. Putting secret API keys in a browser-only app would expose them. We'll add these safely in a later stage.</p></div>
+          <div class="notice"><b>Safety-first AI setup</b><p>JARVIS does not download model files, run local inference, or store API keys. The Open ChatGPT button opens ChatGPT separately. A future in-app cloud connection would need a secure server-side connection; putting secret keys in this public website would expose them.</p></div>
           <button id="installBtn" class="send install" hidden>INSTALL JARVIS APP</button>
         </div>
       </section>

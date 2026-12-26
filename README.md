@@ -1,51 +1,49 @@
-# JARVIS — ChromeOS Edition (Prototype 0.1)
+# JARVIS — ChromeOS Safe Edition v0.5
 
-A browser-first Progressive Web App starter for Chromebooks that cannot use Linux.
+A lightweight, browser-based PWA for ChromeOS. This version is designed to avoid the local-model download and inference that previously caused device instability.
 
-## What works now
+## What works
 - Responsive JARVIS dashboard.
-- Chat-style command interface with simple local command handling.
-- Browser speech recognition when supported by Chrome and microphone permissions.
-- Text-to-speech responses.
-- Multi-source research launcher: Google, Bing, arXiv, Google Scholar, YouTube, GitHub, Wikipedia and Google News.
-- Local tasks and memory stored in the browser with localStorage.
-- PWA manifest and service worker for installation/offline app shell.
+- Chat-style command interface.
+- Tasks and notes saved in this browser.
+- Task and memory limits to prevent unbounded local storage growth.
+- Bounded chat history in the page.
+- Browser speech input where supported and text-to-speech output.
+- Research links for Google, Bing, arXiv, Scholar, YouTube, GitHub, Wikipedia and Google News.
+- Installable PWA with offline app shell.
+- An explicit button that opens ChatGPT in a separate tab for advanced AI conversations.
 
-## Important limitations
-This is a working first-stage shell, **not yet a full AI assistant**. It does not currently:
-- Connect to an AI model.
-- Read or send Gmail.
-- Send WhatsApp messages.
-- Read every website or verify every search result.
-- Control arbitrary Chromebook applications.
+## Device-safety choices
+- **No local AI model is included.**
+- **No Transformers.js or WebGPU inference is loaded.**
+- **No model weights are downloaded.**
+- No background model activity or automatic retries.
+- No API keys are requested or stored in this public browser app.
+- Tasks, memories and chat display have practical limits.
 
-Those features need secure server-side integrations and explicit account authorization. Never paste an API key, Google password, WhatsApp session token, or other secret into `app.js` or a public website.
+This reduces the main known source of heavy memory use, but no website can guarantee that ChromeOS will never freeze for unrelated reasons.
 
-## Run it on a Chromebook
-A PWA must be served from HTTPS (or localhost) to install and use its service worker. Since this Chromebook does not support Linux, use a browser-based static hosting service:
-1. On a trusted hosting service that supports static websites, create a new site/project.
-2. Upload the contents of this folder (not the ZIP itself if the host asks for files).
-3. Publish it using the host's HTTPS URL.
-4. Open that URL in Chrome on your Chromebook.
-5. Use Chrome's Install icon in the address bar, or the browser menu > Install page as app / Create shortcut (wording varies).
-6. Allow microphone access when asked. Voice input requires browser support and a secure HTTPS page.
+## Important AI limitation
+The ChatGPT button opens ChatGPT separately. It does not embed this ChatGPT conversation inside JARVIS, share your JARVIS notes automatically, or make JARVIS an autonomous computer-control agent. An actual in-app cloud AI connection needs a secure server-side proxy. Never put provider API keys in `app.js`, GitHub Pages, or other public client-side files.
 
-You may also test `index.html` locally, but service-worker installation and microphone features may not work from a `file://` URL.
+## Commands
+- `help`
+- `add task: revise physics`
+- `remind me to finish homework`
+- `remember: project idea`
+- `show my tasks`
+- `show my memories`
+- `research black holes`
+- `what time is it`
+- `open ChatGPT`
 
-## Suggested next development stages
-1. Add a secure backend proxy for an AI model (keep keys server-side).
-2. Add Google OAuth and Gmail API with minimal scopes.
-3. Add supported WhatsApp workflows; personal WhatsApp automation has platform restrictions.
-4. Add web-search API integration and source extraction/summarization.
-5. Add cloud-synced memory only with an explicit privacy design.
+## Deploy on ChromeOS
+1. Download and extract the ZIP.
+2. Open your GitHub repository.
+3. Upload the contents of the `JARVIS_ChromeOS` folder into the repository root, replacing the old files.
+4. Commit the changes.
+5. Open your GitHub Pages URL and refresh.
+6. If using the installed PWA, close it fully and reopen it after the site has updated. If it still shows the old version, open the website in Chrome first and refresh.
 
 ## Privacy
-Tasks and memory are stored in this browser's localStorage. Anyone using the same browser profile may be able to access them. Do not store passwords, financial details, or sensitive personal information.
-
-
-## Local AI update (v0.2)
-- Open the Assistant page and select **LOAD LOCAL AI BRAIN**.
-- The app loads Transformers.js and the SmolLM2 360M Instruct model from their public hosting services. The first model download is several hundred MB and needs a stable internet connection.
-- After downloading, the browser may cache model files for later sessions. This is local inference; prompts are processed in the browser, not sent to an AI chat API.
-- The model is small and experimental: it can be inaccurate, slow, or fail on devices with limited memory. Verify important answers.
-- WebGPU is required for this build. Gmail and WhatsApp are still not connected.
+Tasks and notes stay in this browser's local storage. They are not cloud-synced. Anyone using the same browser profile may be able to access them. Do not save passwords or sensitive information.
