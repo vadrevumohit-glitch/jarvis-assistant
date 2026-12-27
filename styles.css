@@ -6,3 +6,21 @@
 .ai-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}.ai-controls span{font-size:12px;color:var(--muted,#9fb0c5)}
 
 .ai-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;padding:12px;background:#10263a;border:1px solid var(--line);border-radius:10px}.ai-controls .send{display:inline-flex;min-height:40px;align-items:center;justify-content:center}.ai-controls span{font-size:12px;color:var(--muted,#9fb0c5)}.ai-controls .ai-state{padding:4px 8px;border:1px solid var(--line);border-radius:6px}
+
+
+.local-brain-panel{margin-top:14px;padding:15px;border:1px solid #24506b;border-radius:11px;background:linear-gradient(145deg,#0b1e31,#071522)}
+.local-brain-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.local-brain-heading b{display:block;color:#bcefff;font-size:11px;letter-spacing:1.2px}
+.local-brain-heading small{display:block;color:#89a8bd;font-size:10px;margin-top:5px}
+.brain-badge{font-size:9px;letter-spacing:1px;color:#f0c47d;border:1px solid #6a5737;border-radius:20px;padding:6px 9px;white-space:nowrap}
+.brain-warning{font-size:11px!important;line-height:1.55;color:#e6c995!important;margin:12px 0}
+.brain-ack{display:flex;gap:9px;align-items:flex-start;color:#b7ccdc;font-size:11px;line-height:1.5;margin:10px 0}
+.brain-ack input{margin-top:2px;accent-color:#42bde9}
+.brain-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.brain-actions button{min-height:37px}
+.brain-stop{border:1px solid #714b50;background:#2b1a22;color:#ffd7dc;padding:0 13px;border-radius:8px;font-size:10px;font-weight:700;letter-spacing:.7px;cursor:pointer}
+.brain-stop:disabled{opacity:.4;cursor:not-allowed}
+.brain-progress{height:5px;background:#142c40;border-radius:8px;overflow:hidden;margin:10px 0}
+.brain-progress div{height:100%;width:0;background:linear-gradient(90deg,#238cbd,#75e4ff);transition:width .2s}
+#aiStatus,#localAiStatus{display:block;color:#9db8ca;font-size:10px;line-height:1.5;margin-top:5px}
+@media(max-width:700px){.local-brain-heading{align-items:flex-start;flex-direction:column}.brain-actions{flex-direction:column}.brain-actions button{min-height:40px}}

@@ -43,7 +43,7 @@
         <div class="chat-panel">
           <div class="chat-head"><b>Conversation</b><span id="chatState">Ready for input</span></div>
           <div id="messages" class="messages" aria-live="polite">
-            <div class="message jarvis"><div class="avatar">J</div><div><b>JARVIS</b><p>System initialized. I can help organize tasks, save notes, speak responses, and open research searches. Local AI can be loaded from the button below. Gmail and WhatsApp are not connected yet.</p></div></div>
+            <div class="message jarvis"><div class="avatar">J</div><div><b>JARVIS</b><p>JARVIS is ready. Load its small local AI brain only when you choose. Tasks and notes are stored in this browser; Gmail and WhatsApp are not connected yet.</p></div></div>
           </div>
           <div class="composer">
             <button id="micBtn" class="icon-btn" title="Voice input" aria-label="Voice input">🎙</button>
@@ -51,9 +51,20 @@
             <button id="sendBtn" class="send">SEND ↗</button>
           </div>
           <div class="hint">Try: “Research black holes”, “Remember I’m learning Python”, or “Add task: finish science notes”.</div>
-          <div class="ai-controls safe-ai">
-            <button id="openCloudAiBtn" class="send" type="button">OPEN CHATGPT ↗</button>
-            <span id="aiStatus" role="status">Cloud AI opens in a separate tab. No model runs on this Chromebook.</span>
+          <div class="local-brain-panel">
+            <div class="local-brain-heading">
+              <div><b>LOCAL AI BRAIN</b><small>SmolLM2 135M Instruct · 4-bit quantized · CPU/WASM</small></div>
+              <span id="brainBadge" class="brain-badge">NOT LOADED</span>
+            </div>
+            <p class="brain-warning">This is a small experimental model. Your Chromebook has about 4 GB RAM, so loading it may still slow the device. Close other tabs and apps first. The model is never loaded automatically.</p>
+            <label class="brain-ack"><input id="safetyAck" type="checkbox"> I understand the memory warning and want to start the local model.</label>
+            <div class="brain-actions">
+              <button id="loadAiBtn" class="send" type="button">DOWNLOAD & LOAD BRAIN</button>
+              <button id="stopAiBtn" class="brain-stop" type="button" disabled>STOP / UNLOAD</button>
+            </div>
+            <div class="brain-progress"><div id="brainProgressBar"></div></div>
+            <span id="aiStatus" role="status">No model loaded. Press DOWNLOAD & LOAD BRAIN when ready.</span>
+            <span id="localAiStatus" class="ai-state">Local AI: offline</span>
           </div>
         </div>
         <div class="quick-grid">
@@ -99,11 +110,13 @@
           <div class="status-row"><span>Voice input</span><b id="voiceStatus">Checking…</b></div>
           <div class="status-row"><span>Voice output</span><b class="ok">Browser speech available if supported</b></div>
           <div class="status-row"><span>Local tasks and memory</span><b class="ok">Available</b></div>
-          <div class="status-row"><span>Local AI model</span><b class="ok">Disabled for device safety</b></div>
-          <div class="status-row"><span>Cloud AI</span><b class="ok">Opens ChatGPT in a separate tab</b></div>
-          <div class="status-row"><span>Background model downloads</span><b class="ok">None</b></div>
+          <div class="status-row"><span>Local browser AI</span><b id="localAiStatusSettings" class="warn">Not loaded</b></div>
+          <div class="status-row"><span>Model</span><b>SmolLM2 135M Instruct · 4-bit ONNX</b></div>
+          <div class="status-row"><span>Inference engine</span><b>CPU / WASM · one thread</b></div>
+          <div class="status-row"><span>Automatic model loading</span><b class="ok">Disabled</b></div>
+          <div class="status-row"><span>Cloud AI model</span><b class="warn">Not connected</b></div>
           <div class="status-row"><span>Gmail / WhatsApp</span><b class="warn">Not connected</b></div>
-          <div class="notice"><b>Safety-first AI setup</b><p>JARVIS does not download model files, run local inference, or store API keys. The Open ChatGPT button opens ChatGPT separately. A future in-app cloud connection would need a secure server-side connection; putting secret keys in this public website would expose them.</p></div>
+          <div class="notice"><b>Local AI privacy and limits</b><p>After the model files are downloaded, text generation runs locally in your browser. The first download needs internet. This 135M model is small and may give weak or incorrect answers. It is not a substitute for checking important information. No cloud AI account or API key is used.</p></div>
           <button id="installBtn" class="send install" hidden>INSTALL JARVIS APP</button>
         </div>
       </section>
